@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Stoic Tours — Private Archaeological &amp; Cultural Experiences in Tunisia</title>
+  <meta name="description" content="Private, unhurried archaeological and cultural experiences across Tunisia. Scholar-led journeys to Carthage, the Bardo Museum, Dougga, Thuburbo Majus, Uthina, Kairouan, El Jem, and the Tunis Medina." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#16171A',
+            elevated: '#1E2025',
+            cardBorder: '#2E3138',
+            gold: '#D6B268',
+            goldLight: '#E5CA8D',
+            bronze: '#8C6B32',
+            bronzeDark: '#634A21',
+            sand: '#F3EFE6',
+            sandMuted: '#A8A295',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            obsidianCard: '0 16px 38px -12px rgba(0, 0, 0, 0.7)',
+            goldGlow: '0 18px 44px -14px rgba(214, 178, 104, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle classical stone texture over Obsidian Charcoal */
+    .obsidian-surface {
+      background-color: #16171A;
+      background-image:
+        radial-gradient(rgba(214, 178, 104, 0.055) 1px, transparent 1px),
+        radial-gradient(rgba(140, 107, 50, 0.045) 1px, #16171A 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+  </style>
+
+  <!-- Define logo load/error handlers early in <head> before <img> tags fire events -->
+  <script>
+    window.handleExactLogoLoaded = function (imgEl) {
+      if (!imgEl) return;
+      imgEl.classList.remove('hidden');
+      const heroPrompt = document.getElementById('heroLogoPrompt');
+      if (heroPrompt) heroPrompt.classList.add('hidden');
+      document.querySelectorAll('.logo-text-fallback').forEach(function (el) {
+        el.classList.add('hidden');
+      });
+    };
+
+    window.handleExactLogoError = function (imgEl) {
+      if (!imgEl) return;
+      const nextSrc = imgEl.getAttribute('data-fallback-src');
+      if (nextSrc && !imgEl.dataset.triedFallback && !imgEl.src.startsWith('data:')) {
+        imgEl.dataset.triedFallback = 'true';
+        imgEl.src = nextSrc;
+        return;
+      }
+      imgEl.classList.add('hidden');
+      const heroPrompt = document.getElementById('heroLogoPrompt');
+      if (heroPrompt) heroPrompt.classList.remove('hidden');
+      document.querySelectorAll('.logo-text-fallback').forEach(function (el) {
+        el.classList.remove('hidden');
+      });
+    };
+  </script>
+</head>
+<body class="obsidian-surface text-sand font-sans antialiased selection:bg-gold/25 selection:text-gold">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-cardBorder">
+    <nav aria-label="Primary Navigation" class="max-w-[960px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <!-- Exact Official Logo Lockup on Left (Uncropped object-contain) -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold/50 group">
+        <img
+          src="2993_2.jpg"
+          alt="The Stoic Tours official logo"
+          data-fallback-src="ref_ec297236.jpg"
+          onload="handleExactLogoLoaded(this)"
+          onerror="handleExactLogoError(this)"
+          class="exact-logo-img h-10 sm:h-11 w-auto object-contain rounded"
+        />
+        <span class="logo-text-fallback hidden font-serif text-base sm:text-lg font-bold tracking-[0.14em] text-gold group-hover:text-goldLight transition">
+          THE STOIC TOURS
+        </span>
+      </a>
+
+      <!-- Navigation Anchors & Gold WhatsApp Pill Button -->
+      <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-sandMuted">
+        <a href="#experiences" class="hover:text-gold transition py-1.5">Excursions</a>
+        <a href="#philosophy" class="hidden sm:inline hover:text-gold transition py-1.5">Philosophy</a>
+        <a href="#your-guide" class="hover:text-gold transition py-1.5">Your Guide</a>
+        <a
+          href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20experience%20in%20Tunisia."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-message="Hello The Stoic Tours, I would like to inquire about a private experience in Tunisia."
+          class="wa-link inline-flex items-center gap-1.5 bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-full transition shadow-sm shrink-0"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.692-1.434 1.324-1.988 1.406-.512.076-1.158.108-1.869-.118-.432-.137-.986-.32-1.696-.627-2.986-1.29-4.936-4.297-5.085-4.496-.149-.199-1.215-1.617-1.215-3.084 0-1.467.768-2.188 1.041-2.486.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.597.845 2.063.919 2.212.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.773 1.275 1.66 2.066 1.141 1.017 2.103 1.332 2.401 1.481.298.149.472.124.646-.075.174-.199.745-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.125.075.721-.171 1.413z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Single-Page Container -->
+  <main id="top" class="max-w-[960px] mx-auto px-4 sm:px-6 pt-7 sm:pt-11 pb-28">
+
+    <!-- 2. HERO CENTERPIECE CARD -->
+    <section class="relative bg-obsidian border border-cardBorder rounded-3xl px-5 py-8 sm:p-11 md:p-14 shadow-obsidianCard mb-7 text-center overflow-hidden">
+      <!-- Subtle Gold Hairline Highlight -->
+      <div class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-gold/55 to-transparent" aria-hidden="true"></div>
+
+      <div class="max-w-2xl mx-auto flex flex-col items-center">
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-elevated border border-bronze/60 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-goldLight mb-5">
+          <span>TUNISIA &middot; PRIVATE ARCHAEOLOGICAL &amp; CULTURAL JOURNEYS</span>
+        </div>
+
+        <!-- Uncropped Full-Width Official Logo Showcase Frame (max-w-[520px], aspect-[16/9], bg-[#16171A]) -->
+        <div class="w-full max-w-[520px] aspect-[16/9] bg-obsidian rounded-2xl mx-auto mb-5 flex items-center justify-center overflow-hidden relative">
+          <!-- Exact Raster Logo Image (2993_2.jpg -> ref_ec297236.jpg -> Base64 when selected) -->
+          <img
+            src="2993_2.jpg"
+            alt="The Stoic Tours official logo featuring a classical column capital integrated with a Tunisian Khamsa hand, olive branches, and Mediterranean fish"
+            data-fallback-src="ref_ec297236.jpg"
+            onload="handleExactLogoLoaded(this)"
+            onerror="handleExactLogoError(this)"
+            class="exact-logo-img w-full h-full object-contain"
+          />
+
+          <!-- Interactive Load-Your-Exact-Logo Trigger (Shown ONLY when sandbox blocks local file until selected; stripped on export) -->
+          <div
+            id="heroLogoPrompt"
+            role="button"
+            tabindex="0"
+            aria-label="Click to load your exact logo file 2993_2.jpg"
+            class="hidden w-full h-full rounded-2xl border border-dashed border-gold/65 bg-elevated/85 hover:bg-elevated hover:border-gold transition cursor-pointer p-5 sm:p-7 flex flex-col items-center justify-center text-center group"
+          >
+            <div class="w-11 h-11 rounded-2xl bg-obsidian border border-bronze text-gold flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+            </div>
+            <p class="font-serif text-lg sm:text-xl font-bold text-gold tracking-wide">
+              Display Your Exact Official Logo (2993_2.jpg)
+            </p>
+            <p class="text-xs text-sandMuted max-w-sm mt-1 leading-relaxed">
+              This preview sandbox cannot auto-read files on your device. Click here to select <strong class="text-sand">2993_2.jpg</strong> and embed your exact image pixel-for-pixel across the entire site.
+            </p>
+            <span class="mt-3.5 inline-flex items-center gap-2 bg-gold group-hover:bg-goldLight text-obsidian text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+              Select 2993_2.jpg to Embed Exact Logo
+            </span>
+          </div>
+        </div>
+
+        <!-- Main H1 & Tagline -->
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold tracking-[0.06em] text-sand uppercase leading-tight">
+          The Stoic Tours
+        </h1>
+        <p class="font-serif italic text-gold text-xl sm:text-2xl md:text-[28px] font-semibold leading-snug tracking-wide mt-1.5">
+          Private Archaeological &amp; Cultural Experiences in Tunisia
+        </p>
+
+        <!-- Subtitle -->
+        <p class="text-sandMuted text-sm sm:text-base leading-relaxed mt-3.5 max-w-xl">
+          Unhurried, deeply researched private excursions across Punic ruins, Roman cities, and living medinas—led by a local specialist.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 mt-7 w-full sm:w-auto">
+          <a
+            href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20plan%20a%20private%20journey%20in%20Tunisia."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-message="Hello The Stoic Tours, I would like to plan a private journey in Tunisia."
+            class="wa-link inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-goldLight text-obsidian font-semibold text-sm sm:text-base px-7 py-3.5 rounded-2xl transition shadow-md active:scale-[0.99]"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.692-1.434 1.324-1.988 1.406-.512.076-1.158.108-1.869-.118-.432-.137-.986-.32-1.696-.627-2.986-1.29-4.936-4.297-5.085-4.496-.149-.199-1.215-1.617-1.215-3.084 0-1.467.768-2.188 1.041-2.486.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.597.845 2.063.919 2.212.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.773 1.275 1.66 2.066 1.141 1.017 2.103 1.332 2.401 1.481.298.149.472.124.646-.075.174-.199.745-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.125.075.721-.171 1.413z"/>
+            </svg>
+            <span>Plan Your Private Journey on WhatsApp</span>
+          </a>
+
+          <a
+            href="#experiences"
+            class="inline-flex items-center justify-center gap-2 bg-elevated hover:bg-cardBorder/80 text-sand border border-cardBorder hover:border-bronze font-semibold text-sm sm:text-base px-6 py-3.5 rounded-2xl transition"
+          >
+            <span>Explore Signature Excursions</span>
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STOIC TRAVEL PHILOSOPHY STRIP -->
+    <section id="philosophy" aria-label="Stoic Travel Philosophy" class="bg-elevated border border-bronze/60 rounded-3xl p-6 sm:px-9 sm:py-7 shadow-obsidianCard mb-10 relative overflow-hidden">
+      <div class="pointer-events-none absolute left-0 top-5 bottom-5 w-1 bg-gradient-to-b from-gold via-bronze to-gold rounded-r" aria-hidden="true"></div>
+      <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+        <div class="shrink-0 w-11 h-11 rounded-2xl bg-obsidian border border-bronze/60 text-gold flex items-center justify-center mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h12a2 2 0 002-2v-2H10v2a2 2 0 11-4 0V5a2 2 0 10-4 0v3h4"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 17V5a2 2 0 00-2-2H4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold block mb-1.5">
+            The Stoic Travel Philosophy
+          </span>
+          <p class="font-serif text-lg sm:text-xl text-sand leading-relaxed">
+            &ldquo;Dwell on the beauty of life. Watch the stars, and see yourself running with them.&rdquo; &mdash; <strong class="font-semibold text-goldLight">Marcus Aurelius</strong>. Following the legacy of <strong class="font-semibold text-goldLight">Cato the Younger</strong> at ancient Utica right here in Tunisia, we dedicate ourselves exclusively to private tours and authentic slow tourism&mdash;stepping away from crowded schedules to savor quiet contemplation, meaningful local encounters, and the timeless soul of Tunisia at your own unhurried pace.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SIX CURATED SIGNATURE PRIVATE EXCURSIONS (2x3 RESPONSIVE GRID) -->
+    <section id="experiences" class="mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 px-1">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Curated Itineraries</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand mt-1">
+            Signature Private Excursions
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-sandMuted">
+          6 full-day routes &bull; 100% private &amp; adapted to your pace
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Excursion 1: Carthage & The Bardo National Museum -->
+        <article class="bg-elevated border border-cardBorder hover:border-bronze rounded-3xl p-6 sm:p-7 shadow-obsidianCard hover:shadow-goldGlow transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian border border-bronze/50 text-gold text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                Full Day &middot; Private Departure (Tunis / Hammamet)
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sand leading-snug">
+              Carthage &amp; The Bardo National Museum
+            </h3>
+            <p class="font-serif italic text-goldLight text-sm sm:text-base mt-0.5">
+              From Phoenician Maritime Empire to Roman Africa Proconsularis
+            </p>
+
+            <p class="text-sm text-sandMuted leading-relaxed mt-2.5">
+              Unravel the rise, destruction, and Roman rebirth of Carthage along the Gulf of Tunis, then step inside the former Hafsid-Husainid palace housing the world's finest gallery of Roman mosaics.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-sand/90 border-t border-cardBorder pt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Sacred Punic Tophet sanctuary, circular Salammb&ocirc; naval harbors, and the monumental Antonine Baths overlooking the Gulf of Tunis</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>World-renowned Roman mosaic collection at the Bardo National Museum, including the celebrated portrait of Virgil flanked by Muses</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Engaging storytelling bridging Phoenician sea power, the Punic Wars, and the golden age of Roman <em>Africa Proconsularis</em></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-cardBorder/80">
+            <p class="text-xs text-sandMuted mb-3 flex items-center justify-between">
+              <span>Private Specialist Guide &bull; Flexible Pick-up</span>
+              <span class="text-gold font-semibold">Custom Private Quote</span>
+            </p>
+            <a
+              href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20the%20Carthage%20%26%20The%20Bardo%20National%20Museum%20excursion."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello The Stoic Tours, I would like to inquire about the Carthage & The Bardo National Museum excursion."
+              class="wa-link w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold text-sand hover:text-obsidian border border-bronze/70 hover:border-gold font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            >
+              <span>Inquire About This Excursion</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Excursion 2: The Medina of Tunis & Sidi Bou Saïd -->
+        <article class="bg-elevated border border-cardBorder hover:border-bronze rounded-3xl p-6 sm:p-7 shadow-obsidianCard hover:shadow-goldGlow transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian border border-bronze/50 text-gold text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                Full Day &middot; Cultural &amp; Architectural Walk
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sand leading-snug">
+              The Medina of Tunis &amp; Sidi Bou Sa&iuml;d
+            </h3>
+            <p class="font-serif italic text-goldLight text-sm sm:text-base mt-0.5">
+              Living Craftsmanship, Aristocratic Palaces &amp; Cliffside Horizons
+            </p>
+
+            <p class="text-sm text-sandMuted leading-relaxed mt-2.5">
+              Immerse yourself in the layered soul of Tunis—wandering through quiet residential alleys and guild souks before ascending to the luminous blue-and-white headland of Sidi Bou Sa&iuml;d.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-sand/90 border-t border-cardBorder pt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Guided walk through the UNESCO-listed Medina of Tunis: Zitouna Mosque exterior, historic <em>madrasas</em>, guild <em>souks</em>, and aristocratic <em>dar</em> palaces</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Scenic cliffside stroll through the blue-and-white Andalusian-inspired sanctuary village of Sidi Bou Sa&iuml;d</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Unhurried pine-nut mint tea pause and curated local Tunisian culinary tastings</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-cardBorder/80">
+            <p class="text-xs text-sandMuted mb-3 flex items-center justify-between">
+              <span>Cultural Immersion &bull; Tastings Included</span>
+              <span class="text-gold font-semibold">Custom Private Quote</span>
+            </p>
+            <a
+              href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20the%20Medina%20of%20Tunis%20%26%20Sidi%20Bou%20Sa%C3%AFd%20excursion."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello The Stoic Tours, I would like to inquire about the Medina of Tunis & Sidi Bou Saïd excursion."
+              class="wa-link w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold text-sand hover:text-obsidian border border-bronze/70 hover:border-gold font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            >
+              <span>Inquire About This Excursion</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Excursion 3: Dougga & Testour -->
+        <article class="bg-elevated border border-cardBorder hover:border-bronze rounded-3xl p-6 sm:p-7 shadow-obsidianCard hover:shadow-goldGlow transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian border border-bronze/50 text-gold text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                Full Day &middot; Mountain Antiquity &amp; Andalusian Heritage
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sand leading-snug">
+              Dougga &amp; Testour
+            </h3>
+            <p class="font-serif italic text-goldLight text-sm sm:text-base mt-0.5">
+              Hilltop Roman Splendor &amp; Morisco Andalusian Craft
+            </p>
+
+            <p class="text-sm text-sandMuted leading-relaxed mt-2.5">
+              Ascend into the fertile Tell hills to walk North Africa's best-preserved Roman hilltop city, paired with a tranquil town founded by Andalusian exiles along the Medjerda valley.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-sand/90 border-t border-cardBorder pt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>UNESCO-listed Roman city of Dougga (<em>Thugga</em>): the Corinthian <em>Capitolium</em>, Roman theatre, rare Libyco-Punic mausoleum, and Licinian Baths amidst olive groves</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>17th-century Morisco town of Testour, renowned for its counter-clockwise reverse-clock Great Mosque minaret</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Andalusian architectural detailing, terracotta roof tiles, and local artisan cheese or pomegranate traditions</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-cardBorder/80">
+            <p class="text-xs text-sandMuted mb-3 flex items-center justify-between">
+              <span>UNESCO Heritage &bull; Optional Private Driver</span>
+              <span class="text-gold font-semibold">Custom Private Quote</span>
+            </p>
+            <a
+              href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20the%20Dougga%20%26%20Testour%20excursion."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello The Stoic Tours, I would like to inquire about the Dougga & Testour excursion."
+              class="wa-link w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold text-sand hover:text-obsidian border border-bronze/70 hover:border-gold font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            >
+              <span>Inquire About This Excursion</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Excursion 4: Thuburbo Majus & Zaghouan -->
+        <article class="bg-elevated border border-cardBorder hover:border-bronze rounded-3xl p-6 sm:p-7 shadow-obsidianCard hover:shadow-goldGlow transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian border border-bronze/50 text-gold text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                Full Day &middot; Imperial Forum &amp; Roman Hydraulics
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sand leading-snug">
+              Thuburbo Majus &amp; Zaghouan
+            </h3>
+            <p class="font-serif italic text-goldLight text-sm sm:text-base mt-0.5">
+              Serene Civic Ruins &amp; The Sacred Mountain Springs of Carthage
+            </p>
+
+            <p class="text-sm text-sandMuted leading-relaxed mt-2.5">
+              Wander an atmospheric, crowd-free Roman grain city set in open countryside, then trace the mountain spring sanctuary that quenched ancient Carthage's thirst.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-sand/90 border-t border-cardBorder pt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Quiet, atmospheric ruins of <em>Thuburbo Majus</em>: the towering <em>Capitolium</em>, Summer &amp; Winter Baths, and the columned <em>Palaestra</em> of the Petronii</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Hadrianic Roman Water Temple (<em>Nymphaeum</em>) at the foot of Djebel Zaghouan—headwaters of the 132 km aqueduct that supplied Carthage</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Unhurried walk through the historic hillside village of Zaghouan and its mountain-view terraces</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-cardBorder/80">
+            <p class="text-xs text-sandMuted mb-3 flex items-center justify-between">
+              <span>Peaceful Countryside Route &bull; Local Heritage</span>
+              <span class="text-gold font-semibold">Custom Private Quote</span>
+            </p>
+            <a
+              href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20the%20Thuburbo%20Majus%20%26%20Zaghouan%20excursion."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello The Stoic Tours, I would like to inquire about the Thuburbo Majus & Zaghouan excursion."
+              class="wa-link w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold text-sand hover:text-obsidian border border-bronze/70 hover:border-gold font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            >
+              <span>Inquire About This Excursion</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Excursion 5: Uthina (Oudna) & Zaghouan -->
+        <article class="bg-elevated border border-cardBorder hover:border-bronze rounded-3xl p-6 sm:p-7 shadow-obsidianCard hover:shadow-goldGlow transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian border border-bronze/50 text-gold text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                Full Day &middot; Amphitheatre, Villas &amp; Mountain Springs
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sand leading-snug">
+              Uthina (Oudna) &amp; Zaghouan
+            </h3>
+            <p class="font-serif italic text-goldLight text-sm sm:text-base mt-0.5">
+              Hidden Roman Veterans' Colony &amp; Andalusian Rose-Water Heritage
+            </p>
+
+            <p class="text-sm text-sandMuted leading-relaxed mt-2.5">
+              Discover a remarkably intact yet rarely visited Roman colony just south of Tunis, combined with Zaghouan's ancient water sanctuary and centuries-old Andalusian culinary craft.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-sand/90 border-t border-cardBorder pt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Off-the-beaten-path archaeological park of <em>Uthina</em> (Oudna): its massive rock-cut amphitheatre, subterranean villa cisterns, and monumental <em>Capitolium</em></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Zaghouan's Roman Water Temple (<em>Nymphaeum</em>) and winding Andalusian heritage quarters beneath Djebel Zaghouan</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Introduction to Zaghouan's famed eglantine rose-water distillation and delicate <em>kaak warka</em> almond pastry traditions</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-cardBorder/80">
+            <p class="text-xs text-sandMuted mb-3 flex items-center justify-between">
+              <span>Hidden Gem Route &bull; Cultural Tasting</span>
+              <span class="text-gold font-semibold">Custom Private Quote</span>
+            </p>
+            <a
+              href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20the%20Uthina%20(Oudna)%20%26%20Zaghouan%20excursion."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello The Stoic Tours, I would like to inquire about the Uthina (Oudna) & Zaghouan excursion."
+              class="wa-link w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold text-sand hover:text-obsidian border border-bronze/70 hover:border-gold font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            >
+              <span>Inquire About This Excursion</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Excursion 6: Kairouan, El Jem Amphitheatre & El Jem Museum -->
+        <article class="bg-elevated border border-cardBorder hover:border-bronze rounded-3xl p-6 sm:p-7 shadow-obsidianCard hover:shadow-goldGlow transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian border border-bronze/50 text-gold text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                Full Day &middot; Sacred Islam &amp; Monumental Rome
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-sand leading-snug">
+              Kairouan, El Jem Amphitheatre &amp; El Jem Museum
+            </h3>
+            <p class="font-serif italic text-goldLight text-sm sm:text-base mt-0.5">
+              Spiritual Capital of the Maghreb &amp; The Colosseum of Thysdrus
+            </p>
+
+            <p class="text-sm text-sandMuted leading-relaxed mt-2.5">
+              Pair the sacred architectural serenity of Kairouan—first Islamic capital of North Africa—with the awe-inspiring 3rd-century Roman arena and villa mosaics of ancient Thysdrus.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-[13px] text-sand/90 border-t border-cardBorder pt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>The Great Mosque of Kairouan (Mosque of Uqba), monumental 9th-century Aghlabid Basins, and historic Medina hand-knotted carpet workshops</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Colossal 3rd-century Roman Amphitheatre of El Jem (<em>Thysdrus</em>), including descent into its subterranean gladiator and beast corridors</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0"></span>
+                <span>Archaeological Museum of El Jem, displaying exquisite geometric and mythological floor mosaics inside reconstructed Roman peristyle villas</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-cardBorder/80">
+            <p class="text-xs text-sandMuted mb-3 flex items-center justify-between">
+              <span>Dual UNESCO Masterpieces &bull; Full-Day Route</span>
+              <span class="text-gold font-semibold">Custom Private Quote</span>
+            </p>
+            <a
+              href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20the%20Kairouan%2C%20El%20Jem%20Amphitheatre%20%26%20El%20Jem%20Museum%20excursion."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello The Stoic Tours, I would like to inquire about the Kairouan, El Jem Amphitheatre & El Jem Museum excursion."
+              class="wa-link w-full inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold text-sand hover:text-obsidian border border-bronze/70 hover:border-gold font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            >
+              <span>Inquire About This Excursion</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 5. ABOUT YOUR GUIDE SECTION -->
+    <section id="your-guide" class="bg-elevated border border-cardBorder rounded-3xl p-6 sm:p-9 md:p-10 shadow-obsidianCard mb-10">
+      <div class="flex flex-col md:flex-row items-start gap-7 md:gap-9">
+        <!-- Framed Classical Crest Badge -->
+        <div class="shrink-0 mx-auto md:mx-0 flex flex-col items-center">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-obsidian border-2 border-bronze p-2 shadow-inner flex items-center justify-center">
+            <div class="w-full h-full rounded-full border border-gold/45 flex flex-col items-center justify-center text-center px-2">
+              <svg class="w-7 h-7 text-gold mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14M6 7h12M8 7v11M12 7v11M16 7v11M5 20h14M6 18h12"/>
+              </svg>
+              <span class="text-[9px] font-semibold uppercase tracking-[0.2em] text-goldLight">Licensed</span>
+              <span class="text-[8px] uppercase tracking-[0.16em] text-sandMuted mt-0.5">Tunisia</span>
+            </div>
+          </div>
+          <span class="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+            Founder &amp; Private Guide
+          </span>
+        </div>
+
+        <!-- Personal Bio & Credentials -->
+        <div class="flex-1">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            About Your Guide
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand mt-1">
+            Led Personally by a Tunisian Archaeology, Culture &amp; Culinary Specialist
+          </h2>
+
+          <p class="text-sm sm:text-base text-sandMuted leading-relaxed mt-3.5">
+            Welcome&mdash;I am the founder and lead private guide behind <strong class="font-semibold text-sand">The Stoic Tours</strong>. With academic training in <strong class="font-semibold text-goldLight">classical archaeology, Tunisian cultural heritage, and Mediterranean history</strong>, I created this independent practice for curious travelers seeking depth rather than surface-level sightseeing.
+          </p>
+
+          <p class="text-sm sm:text-base text-sandMuted leading-relaxed mt-3">
+            Every excursion is privately paced and tailored around your questions&mdash;bringing ancient ruins to life through human stories, connecting timeless Stoic philosophy to Tunisian soil, and opening doors to authentic local culture and culinary traditions without middleman agency markups.
+          </p>
+
+          <!-- Trust & Language Badges -->
+          <div class="flex flex-wrap items-center gap-2.5 mt-5 pt-5 border-t border-cardBorder">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian border border-bronze/60 text-xs font-semibold text-goldLight">
+              <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Licensed National Guide
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian border border-bronze/60 text-xs font-semibold text-goldLight">
+              100% Private Tailor-Made Pacing
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian border border-cardBorder text-xs font-medium text-sandMuted">
+              Languages: English, French, Arabic &amp; Italian
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SIMPLE 3-STEP PRIVATE BOOKING FLOW -->
+    <section id="how-to-book" class="bg-obsidian border border-cardBorder rounded-3xl p-6 sm:p-9 mb-10 shadow-obsidianCard">
+      <div class="text-center max-w-xl mx-auto mb-7">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Simple &amp; Direct</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sand mt-1">
+          How Private Booking Works
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Step 1 -->
+        <div class="bg-elevated border border-cardBorder rounded-2xl p-5 sm:p-6">
+          <div class="w-9 h-9 rounded-xl bg-gold text-obsidian font-serif font-bold text-lg flex items-center justify-center mb-3.5">
+            1
+          </div>
+          <h3 class="font-serif text-xl font-bold text-sand">
+            Message on WhatsApp
+          </h3>
+          <p class="text-sm text-sandMuted leading-relaxed mt-2">
+            Share your preferred dates, pick-up city, group size, and historical or cultural interests directly on WhatsApp.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-elevated border border-cardBorder rounded-2xl p-5 sm:p-6">
+          <div class="w-9 h-9 rounded-xl bg-bronze text-sand font-serif font-bold text-lg flex items-center justify-center mb-3.5">
+            2
+          </div>
+          <h3 class="font-serif text-xl font-bold text-sand">
+            Receive Custom Itinerary &amp; Quote
+          </h3>
+          <p class="text-sm text-sandMuted leading-relaxed mt-2">
+            Receive a personalized route and transparent quote within 24 hours, with optional private air-conditioned transport.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-elevated border border-cardBorder rounded-2xl p-5 sm:p-6">
+          <div class="w-9 h-9 rounded-xl bg-gold text-obsidian font-serif font-bold text-lg flex items-center justify-center mb-3.5">
+            3
+          </div>
+          <h3 class="font-serif text-xl font-bold text-sand">
+            Meet &amp; Explore at Your Pace
+          </h3>
+          <p class="text-sm text-sandMuted leading-relaxed mt-2">
+            Meet your private guide at your hotel, riad, cruise port, or airport and explore Tunisia without rush or crowds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER WITH EXACT LOGO LOCKUP -->
+    <footer id="contact" class="bg-obsidian border border-bronze/55 rounded-3xl p-7 sm:p-10 shadow-obsidianCard text-center">
+      <div class="max-w-xl mx-auto flex flex-col items-center">
+        <!-- Exact Official Logo Lockup (Uncropped object-contain) -->
+        <div class="w-full max-w-[280px] mx-auto mb-3 flex items-center justify-center">
+          <img
+            src="2993_2.jpg"
+            alt="The Stoic Tours official footer logo"
+            data-fallback-src="ref_ec297236.jpg"
+            onload="handleExactLogoLoaded(this)"
+            onerror="handleExactLogoError(this)"
+            class="exact-logo-img w-full h-auto max-h-[160px] object-contain mx-auto rounded-xl"
+          />
+          <div class="logo-text-fallback hidden font-serif text-2xl font-bold tracking-[0.14em] text-gold uppercase">
+            THE STOIC TOURS
+          </div>
+        </div>
+
+        <p class="font-serif italic text-gold text-lg sm:text-xl font-semibold">
+          The Stoic Tours &mdash; Private Archaeological &amp; Cultural Experiences in Tunisia
+        </p>
+
+        <p class="text-xs sm:text-sm text-sandMuted tracking-wide mt-2">
+          Carthage &bull; Tunis Medina &bull; Dougga &bull; Thuburbo Majus &bull; Uthina &bull; Kairouan &bull; El Jem
+        </p>
+
+        <!-- Direct WhatsApp & Email Contact Links -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6 w-full sm:w-auto">
+          <a
+            href="https://wa.me/21600000000?text=Hello%20The%20Stoic%20Tours%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%20tour%20in%20Tunisia."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-message="Hello The Stoic Tours, I would like to inquire about a private tour in Tunisia."
+            class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs sm:text-sm px-6 py-3 rounded-xl transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.692-1.434 1.324-1.988 1.406-.512.076-1.158.108-1.869-.118-.432-.137-.986-.32-1.696-.627-2.986-1.29-4.936-4.297-5.085-4.496-.149-.199-1.215-1.617-1.215-3.084 0-1.467.768-2.188 1.041-2.486.273-.298.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.597.845 2.063.919 2.212.075.149.124.323.025.522-.099.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.311-.131.609.174.298.773 1.275 1.66 2.066 1.141 1.017 2.103 1.332 2.401 1.481.298.149.472.124.646-.075.174-.199.745-.87.944-1.168.199-.298.398-.248.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.125.075.721-.171 1.413z"/>
+            </svg>
+            <span id="footerWaLabel">WhatsApp: +216 00 000 000</span>
+          </a>
+
+          <a
+            href="mailto:thestoictours@gmail.com?subject=Private%20Tour%20Inquiry%20%E2%80%94%20Tunisia"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-elevated hover:bg-cardBorder text-sand border border-cardBorder hover:border-bronze font-semibold text-xs sm:text-sm px-6 py-3 rounded-xl transition"
+          >
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span>thestoictours@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-cardBorder mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sandMuted">
+        <span>&copy; <span id="currentYear"></span> The Stoic Tours &mdash; Tunisia. All rights reserved.</span>
+        <span>Licensed Private Archaeological &amp; Cultural Guiding</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- 8. COLLAPSIBLE OWNER SETUP & EXPORT BAR (Automatically Removed When Downloaded) -->
+  <div id="ownerToolkitBar" class="fixed bottom-0 inset-x-0 z-50 bg-elevated/95 backdrop-blur-md border-t border-bronze/60 shadow-[0_-10px_32px_rgba(0,0,0,0.75)]">
+    <div class="max-w-[960px] mx-auto px-4 py-2.5">
+      <!-- Collapsed Header Row -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span class="font-semibold text-sand">Owner Setup &amp; Export:</span>
+          <span id="barLogoStatus" class="text-sandMuted hidden sm:inline">Embed your exact logo (2993_2.jpg), set WhatsApp, or export clean HTML.</span>
+        </div>
+        <button
+          type="button"
+          id="toggleToolkitBtn"
+          aria-expanded="false"
+          aria-controls="toolkitDrawer"
+          class="bg-gold hover:bg-goldLight text-obsidian text-xs font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0"
+        >
+          <span id="toggleToolkitLabel">Customize &amp; Export</span>
+          <svg id="toggleToolkitIcon" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Expanded Drawer -->
+      <div id="toolkitDrawer" class="hidden pt-4 pb-2 border-t border-cardBorder mt-2.5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- Step 1: Real-time WhatsApp Number Updater -->
+          <div class="bg-obsidian border border-cardBorder rounded-2xl p-4">
+            <label for="waPhoneInput" class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+              1. WhatsApp Number
+            </label>
+            <p class="text-xs text-sandMuted mb-2.5">
+              Enter digits with code <code class="bg-elevated text-sand px-1.5 py-0.5 rounded border border-cardBorder">216...</code> to update every button live.
+            </p>
+            <div class="flex gap-2">
+              <input
+                type="tel"
+                id="waPhoneInput"
+                placeholder="21600000000"
+                class="w-full min-w-0 flex-1 bg-elevated border border-cardBorder rounded-xl px-3 py-2 text-sm text-sand placeholder:text-sandMuted/50 focus:outline-none focus:border-gold"
+              />
+              <button
+                type="button"
+                id="applyPhoneBtn"
+                class="bg-gold hover:bg-goldLight text-obsidian text-xs font-semibold px-3.5 py-2 rounded-xl transition shrink-0"
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Embed Exact Logo File (2993_2.jpg) -->
+          <div class="bg-obsidian border border-cardBorder rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <label for="logoFileInput" class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+                2. Embed Exact Logo File (2993_2.jpg)
+              </label>
+              <p id="logoEmbedStatusText" class="text-xs text-sandMuted mb-2.5">
+                Status: <span class="text-goldLight font-medium">Waiting for 2993_2.jpg</span> — select your file to bake it permanently into the HTML.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+              <button
+                type="button"
+                id="uploadLogoBtn"
+                class="flex-1 bg-gold hover:bg-goldLight text-obsidian text-xs font-semibold px-3 py-2 rounded-xl transition"
+              >
+                Embed Exact Logo File (2993_2.jpg)
+              </button>
+              <button
+                type="button"
+                id="resetLogoBtn"
+                class="hidden bg-elevated hover:bg-cardBorder text-sandMuted border border-cardBorder text-xs font-semibold px-2.5 py-2 rounded-xl transition"
+                title="Clear saved Base64 logo"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Copy for Carrd.co or Download Clean Standalone HTML -->
+          <div class="bg-obsidian border border-cardBorder rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+                3. Publish Online for Free
+              </span>
+              <p class="text-xs text-sandMuted mb-2.5">
+                Copy text for <strong>Carrd.co</strong>, or download a standalone <code class="bg-elevated text-sand px-1 py-0.5 rounded border border-cardBorder">index.html</code> with your exact logo embedded.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="copyCarrdTextBtn"
+                class="flex-1 bg-elevated hover:bg-cardBorder text-sand border border-cardBorder text-xs font-semibold px-3 py-2 rounded-xl transition"
+              >
+                Copy All Text for Carrd.co
+              </button>
+              <button
+                type="button"
+                id="downloadCleanHtmlBtn"
+                class="flex-1 bg-bronze hover:bg-bronzeDark text-sand border border-bronze text-xs font-semibold px-3 py-2 rounded-xl transition"
+              >
+                Download Clean HTML Site
+              </button>
+            </div>
+          </div>
+        </div>
+        <p id="toolkitFeedback" class="text-xs font-medium text-goldLight mt-2.5 min-h-[16px]" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Textarea for Clipboard Copy -->
+  <textarea id="carrdCopyBuffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    const LOGO_STORAGE_KEY = 'stoic_tours_exact_logo_data_uri_v1';
+
+    (function () {
+      // Set current year in footer
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // DOM References
+      const toggleBtn = document.getElementById('toggleToolkitBtn');
+      const toggleLabel = document.getElementById('toggleToolkitLabel');
+      const toggleIcon = document.getElementById('toggleToolkitIcon');
+      const drawer = document.getElementById('toolkitDrawer');
+      const phoneInput = document.getElementById('waPhoneInput');
+      const applyPhoneBtn = document.getElementById('applyPhoneBtn');
+      const copyCarrdTextBtn = document.getElementById('copyCarrdTextBtn');
+      const downloadCleanHtmlBtn = document.getElementById('downloadCleanHtmlBtn');
+      const feedbackEl = document.getElementById('toolkitFeedback');
+      const footerWaLabel = document.getElementById('footerWaLabel');
+
+      // Exact Logo Upload & Persistence References
+      const logoFileInput = document.getElementById('logoFileInput');
+      const uploadLogoBtn = document.getElementById('uploadLogoBtn');
+      const resetLogoBtn = document.getElementById('resetLogoBtn');
+      const heroLogoPrompt = document.getElementById('heroLogoPrompt');
+      const logoEmbedStatusText = document.getElementById('logoEmbedStatusText');
+      const barLogoStatus = document.getElementById('barLogoStatus');
+
+      let currentPhone = '21600000000';
+      let embeddedLogoDataUri = null;
+
+      // Apply an exact Base64 Data URI across all <img> logo slots
+      function applyExactDataUriLogo(dataUri, fileName) {
+        embeddedLogoDataUri = dataUri;
+        document.querySelectorAll('.exact-logo-img').forEach(function (img) {
+          img.src = dataUri;
+          img.classList.remove('hidden');
+        });
+        if (heroLogoPrompt) heroLogoPrompt.classList.add('hidden');
+        document.querySelectorAll('.logo-text-fallback').forEach(function (el) {
+          el.classList.add('hidden');
+        });
+        if (resetLogoBtn) resetLogoBtn.classList.remove('hidden');
+        if (logoEmbedStatusText) {
+          logoEmbedStatusText.innerHTML = 'Status: <span class="text-gold font-semibold">Exact Logo Embedded (' + (fileName || '2993_2.jpg') + ')</span> — ready to download.';
+        }
+        if (barLogoStatus) {
+          barLogoStatus.textContent = 'Exact logo embedded! Click Customize & Export to download clean HTML.';
+        }
+      }
+
+      // Restore saved exact logo from localStorage if already selected previously
+      try {
+        const savedUri = localStorage.getItem(LOGO_STORAGE_KEY);
+        if (savedUri && savedUri.startsWith('data:image/')) {
+          applyExactDataUriLogo(savedUri, '2993_2.jpg');
+        }
+      } catch (e) {
+        // Ignore storage restrictions in private browsing
+      }
+
+      // Trigger file picker from either hero prompt or bottom setup drawer
+      function triggerExactLogoPicker() {
+        logoFileInput.click();
+      }
+
+      if (heroLogoPrompt) {
+        heroLogoPrompt.addEventListener('click', triggerExactLogoPicker);
+        heroLogoPrompt.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerExactLogoPicker();
+          }
+        });
+      }
+
+      uploadLogoBtn.addEventListener('click', triggerExactLogoPicker);
+
+      logoFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const dataUrl = evt.target && evt.target.result;
+          if (!dataUrl) return;
+          applyExactDataUriLogo(dataUrl, file.name);
+          try {
+            localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+          } catch (storageErr) {
+            // Large file may exceed localStorage quota; still works in memory and export
+          }
+          feedbackEl.textContent = 'Exact logo "' + file.name + '" embedded across header, hero, and footer! Click "Download Clean HTML Site" to save your standalone website.';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetLogoBtn.addEventListener('click', function () {
+        embeddedLogoDataUri = null;
+        logoFileInput.value = '';
+        try {
+          localStorage.removeItem(LOGO_STORAGE_KEY);
+        } catch (e) {}
+        document.querySelectorAll('.exact-logo-img').forEach(function (img) {
+          delete img.dataset.triedFallback;
+          img.classList.remove('hidden');
+          img.src = '2993_2.jpg';
+        });
+        resetLogoBtn.classList.add('hidden');
+        if (logoEmbedStatusText) {
+          logoEmbedStatusText.innerHTML = 'Status: <span class="text-goldLight font-medium">Waiting for 2993_2.jpg</span> — select your file to bake it permanently into the HTML.';
+        }
+        feedbackEl.textContent = 'Cleared embedded logo and restored 2993_2.jpg path.';
+      });
+
+      // Toggle Owner Toolkit Drawer
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = drawer.classList.contains('hidden');
+        if (isHidden) {
+          drawer.classList.remove('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'true');
+          toggleLabel.textContent = 'Hide Setup';
+          toggleIcon.style.transform = 'rotate(180deg)';
+        } else {
+          drawer.classList.add('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleLabel.textContent = 'Customize & Export';
+          toggleIcon.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Format phone number cleanly for display
+      function formatPhoneDisplay(digits) {
+        if (digits.startsWith('216') && digits.length === 11) {
+          return '+216 ' + digits.slice(3, 5) + ' ' + digits.slice(5, 8) + ' ' + digits.slice(8);
+        }
+        return '+' + digits;
+      }
+
+      // Update all WhatsApp buttons across the entire page
+      function updateAllWhatsAppLinks(rawInput) {
+        const cleaned = rawInput.replace(/\D/g, '');
+        if (cleaned.length < 8) {
+          feedbackEl.textContent = 'Please enter a valid number with country code (e.g., 21698123456).';
+          return;
+        }
+
+        currentPhone = cleaned;
+        const waLinks = document.querySelectorAll('.wa-link');
+        waLinks.forEach(function (link) {
+          const msg = link.getAttribute('data-wa-message') || 'Hello The Stoic Tours, I would like to inquire about a private experience in Tunisia.';
+          link.href = 'https://wa.me/' + currentPhone + '?text=' + encodeURIComponent(msg);
+        });
+
+        if (footerWaLabel) {
+          footerWaLabel.textContent = 'WhatsApp: ' + formatPhoneDisplay(currentPhone);
+        }
+
+        feedbackEl.textContent = 'Updated! All WhatsApp links now connect to ' + formatPhoneDisplay(currentPhone) + '.';
+      }
+
+      phoneInput.addEventListener('input', function () {
+        const cleaned = phoneInput.value.replace(/\D/g, '');
+        if (cleaned.length >= 8) {
+          updateAllWhatsAppLinks(cleaned);
+        }
+      });
+
+      applyPhoneBtn.addEventListener('click', function () {
+        updateAllWhatsAppLinks(phoneInput.value);
+      });
+
+      phoneInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          updateAllWhatsAppLinks(phoneInput.value);
+        }
+      });
+
+      // Copy All Text for Carrd.co (Includes all 6 curated excursions)
+      copyCarrdTextBtn.addEventListener('click', function () {
+        const baseWa = 'https://wa.me/' + currentPhone + '?text=' + encodeURIComponent('Hello The Stoic Tours, I would like to plan a private journey in Tunisia.');
+        const carrdContent = [
+          '=== HEADER & HERO ===',
+          'Eyebrow: TUNISIA · PRIVATE ARCHAEOLOGICAL & CULTURAL JOURNEYS',
+          'Brand: The Stoic Tours',
+          'Tagline: Private Archaeological & Cultural Experiences in Tunisia',
+          'Subtitle: Unhurried, deeply researched private excursions across Punic ruins, Roman cities, and living medinas—led by a local specialist.',
+          'Primary CTA: Plan Your Private Journey on WhatsApp -> ' + baseWa,
+          '',
+          '=== STOIC TRAVEL PHILOSOPHY ===',
+          '"Dwell on the beauty of life. Watch the stars, and see yourself running with them." — Marcus Aurelius. Following the legacy of Cato the Younger at ancient Utica right here in Tunisia, we dedicate ourselves exclusively to private tours and authentic slow tourism—stepping away from crowded schedules to savor quiet contemplation, meaningful local encounters, and the timeless soul of Tunisia at your own unhurried pace.',
+          '',
+          '=== SIGNATURE PRIVATE EXCURSIONS ===',
+          '1. Carthage & The Bardo National Museum (Full Day · Private Departure: Tunis / Hammamet)',
+          'Subtitle: From Phoenician Maritime Empire to Roman Africa Proconsularis',
+          '- Punic Tophet sanctuary, circular Salammbô naval harbors, and the Antonine Baths overlooking the Gulf of Tunis.',
+          '- World-renowned Roman mosaic collection at the Bardo National Museum, including the portrait of Virgil.',
+          '- Engaging storytelling bridging Phoenician maritime power and Roman Africa Proconsularis.',
+          '',
+          '2. The Medina of Tunis & Sidi Bou Saïd (Full Day · Cultural & Architectural Walk)',
+          'Subtitle: Living Craftsmanship, Aristocratic Palaces & Cliffside Horizons',
+          '- Guided walk through the UNESCO-listed Medina of Tunis (Zitouna Mosque exterior, historic madrasas, guild souks, and aristocratic dar palaces).',
+          '- Scenic cliffside walk through the blue-and-white Andalusian-inspired village of Sidi Bou Saïd.',
+          '- Traditional pine-nut mint tea pause and local culinary tastings.',
+          '',
+          '3. Dougga & Testour (Full Day · Mountain Antiquity & Andalusian Heritage)',
+          'Subtitle: Hilltop Roman Splendor & Morisco Andalusian Craft',
+          '- Remarkably preserved Roman city of Dougga (Thugga): Capitolium, theatre, Libyco-Punic mausoleum, and Licinian Baths amidst rolling olive hills.',
+          '- 17th-century Morisco town of Testour, famed for its counter-clockwise reverse-clock Great Mosque minaret and Andalusian craftsmanship.',
+          '',
+          '4. Thuburbo Majus & Zaghouan (Full Day · Imperial Forum & Roman Hydraulics)',
+          'Subtitle: Serene Civic Ruins & The Sacred Mountain Springs of Carthage',
+          '- Quiet, atmospheric ruins of Thuburbo Majus: monumental Capitolium, Summer and Winter Baths, and Palaestra of the Petronii.',
+          '- Roman Water Temple (Nymphaeum) of Zaghouan at the foot of Djebel Zaghouan, source of the 132 km aqueduct that supplied ancient Carthage, plus the historic hillside village.',
+          '',
+          '5. Uthina (Oudna) & Zaghouan (Full Day · Amphitheatre, Villas & Mountain Springs)',
+          'Subtitle: Hidden Roman Veterans\' Colony & Andalusian Rose-Water Heritage',
+          '- Off-the-beaten-path archaeological park of Uthina (Oudna): massive rock-cut amphitheatre, subterranean villa cisterns, and Capitolium.',
+          '- Paired with Zaghouan\'s Roman Water Temple (Nymphaeum), Andalusian heritage quarters, and traditional rose-water or kaak warka pastry traditions.',
+          '',
+          '6. Kairouan, El Jem Amphitheatre & El Jem Museum (Full Day · Sacred Islam & Monumental Rome)',
+          'Subtitle: Spiritual Capital of the Maghreb & The Colosseum of Thysdrus',
+          '- Great Mosque of Kairouan (Mosque of Uqba), Aghlabid Basins, and historic Medina carpet workshops.',
+          '- Colossal 3rd-century Roman Amphitheatre of El Jem (Thysdrus) with access to its underground gladiator corridors.',
+          '- Archaeological Museum of El Jem housing exquisite geometric and mythological mosaics in restored Roman villas.',
+          '',
+          '=== ABOUT YOUR GUIDE ===',
+          'Led Personally by a Tunisian Archaeology, Culture & Culinary Specialist — Licensed National Guide in Tunisia',
+          'Academic training in classical archaeology, Tunisian cultural heritage, and Mediterranean history. 100% private tailor-made pacing, connecting ancient Stoic philosophy to Tunisian soil and opening doors to authentic local culture and culinary traditions. Languages: English, French, Arabic & Italian.',
+          '',
+          '=== HOW PRIVATE BOOKING WORKS ===',
+          '1. Message on WhatsApp with your preferred dates, pick-up city, group size, and interests.',
+          '2. Receive a custom itinerary and transparent quote within 24 hours.',
+          '3. Meet your private guide at your hotel, riad, port, or airport and explore at your pace.',
+          '',
+          '=== FOOTER ===',
+          'The Stoic Tours — Private Archaeological & Cultural Experiences in Tunisia',
+          'Carthage • Tunis Medina • Dougga • Thuburbo Majus • Uthina • Kairouan • El Jem',
+          'WhatsApp: ' + formatPhoneDisplay(currentPhone) + ' | Email: thestoictours@gmail.com'
+        ].join('\n');
+
+        const buffer = document.getElementById('carrdCopyBuffer');
+        buffer.value = carrdContent;
+        buffer.classList.remove('sr-only');
+        buffer.select();
+        buffer.setSelectionRange(0, 99999);
+
+        try {
+          document.execCommand('copy');
+          feedbackEl.textContent = 'Copied all 6 excursions & site copy! Paste directly into your Carrd.co blocks.';
+        } catch (err) {
+          feedbackEl.textContent = 'Auto-copy unavailable here—use Download Clean HTML Site instead.';
+        }
+        buffer.classList.add('sr-only');
+      });
+
+      // Download Clean Standalone index.html (Strips setup bar & upload prompt, bakes exact logo URI or 2993_2.jpg)
+      downloadCleanHtmlBtn.addEventListener('click', function () {
+        const clonedDoc = document.documentElement.cloneNode(true);
+        const barInClone = clonedDoc.querySelector('#ownerToolkitBar');
+        const bufferInClone = clonedDoc.querySelector('#carrdCopyBuffer');
+        const promptInClone = clonedDoc.querySelector('#heroLogoPrompt');
+        const mainInClone = clonedDoc.querySelector('main');
+
+        if (barInClone) barInClone.remove();
+        if (bufferInClone) bufferInClone.remove();
+        if (promptInClone) promptInClone.remove();
+
+        // Ensure every <img> in the exported HTML carries either the exact Base64 image or clean '2993_2.jpg'
+        clonedDoc.querySelectorAll('.exact-logo-img').forEach(function (img) {
+          img.classList.remove('hidden');
+          img.removeAttribute('data-tried-fallback');
+          if (embeddedLogoDataUri) {
+            img.setAttribute('src', embeddedLogoDataUri);
+            img.removeAttribute('data-fallback-src');
+          } else {
+            img.setAttribute('src', '2993_2.jpg');
+          }
+        });
+
+        clonedDoc.querySelectorAll('.logo-text-fallback').forEach(function (el) {
+          el.classList.add('hidden');
+        });
+
+        if (mainInClone) {
+          mainInClone.classList.remove('pb-28');
+          mainInClone.classList.add('pb-12');
+        }
+
+        const cleanHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+        const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        if (embeddedLogoDataUri) {
+          feedbackEl.textContent = 'Downloaded standalone index.html with all 6 excursions and your exact logo permanently embedded inside!';
+        } else {
+          feedbackEl.textContent = 'Downloaded index.html with all 6 excursions! Keep 2993_2.jpg in the same folder, or select 2993_2.jpg first to embed it inside the single file.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
